@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ensync-check"
+version = "0.1.0"
+description = "Open-source caption quality checker for SRT and WebVTT files"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+ensync-check = "ensync_check.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

@@ -1,4 +1,4 @@
-"""ensync-check: an open-source caption quality checker."""
+"""said-check: an open-source caption quality checker."""
 
 from .cues import Cue, Word, load, parse_text
 from .rules import Issue, Profile, Severity, check

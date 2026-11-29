@@ -1,4 +1,4 @@
-"""Command line: ensync-check FILE [FILE...]"""
+"""Command line: said-check FILE [FILE...]"""
 
 from __future__ import annotations
 
@@ -11,12 +11,12 @@ from . import __version__
 from .cues import format_timestamp, load
 from .rules import Profile, Severity, check
 
-# TODO: point at the EnSync service page once it exists.
-UPGRADE = "Want all of this fixed for you? EnSync can caption it properly."
+# TODO: point at the Said & Done service page once it exists.
+UPGRADE = "Want all of this fixed for you? Said & Done can caption it properly."
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(prog="ensync-check", description="Check SRT/VTT caption quality.")
+    p = argparse.ArgumentParser(prog="said-check", description="Check SRT/VTT caption quality.")
     p.add_argument("files", nargs="+")
     p.add_argument("--json", action="store_true", help="machine-readable output")
     p.add_argument("--max-cps", type=float, default=Profile.max_chars_per_second)

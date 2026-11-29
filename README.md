@@ -1,4 +1,4 @@
-# ensync-check
+# said-check
 
 A free, open-source checker for caption files (SRT and WebVTT). Point it at a file and it flags problems that make captions hard to read or out of sync:
 
@@ -10,8 +10,8 @@ A free, open-source checker for caption files (SRT and WebVTT). Point it at a fi
 
 ```
 pip install -e .
-ensync-check meeting.srt
-ensync-check --json captions/*.vtt
+said-check meeting.srt
+said-check --json captions/*.vtt
 ```
 
 Exit code is `1` if any errors are found, so it works in CI.

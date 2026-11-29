@@ -1,5 +1,5 @@
-from ensync_check import Cue, Word, check, parse_text
-from ensync_check.cues import format_timestamp, parse_timestamp
+from said_check import Cue, Word, check, parse_text
+from said_check.cues import format_timestamp, parse_timestamp
 
 SRT = """1
 00:00:01,000 --> 00:00:03,000

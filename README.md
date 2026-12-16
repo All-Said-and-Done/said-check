@@ -38,6 +38,8 @@ Works with any package manager that uses the npm registry:
 | Yarn | `yarn add said-check` | `yarn dlx said-check meeting.srt` |
 | Bun | `bun add said-check` | `bunx said-check meeting.srt` |
 
+Yarn 4 holds back newly published versions for a few days as a supply-chain safeguard ("quarantined"); use the previous version or another package manager in the meantime.
+
 ```js
 import { check, parseText } from "said-check";
 

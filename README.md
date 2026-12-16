@@ -33,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: ryanab00/said-check@v0.2.0
+      - uses: All-Said-and-Done/said-check@v0.2.0
         with:
           files: "**/*.srt **/*.vtt"   # default
           # max-cps: "20"
@@ -46,7 +46,7 @@ jobs:
 ```yaml
 # .pre-commit-config.yaml
 repos:
-  - repo: https://github.com/ryanab00/said-check
+  - repo: https://github.com/All-Said-and-Done/said-check
     rev: v0.2.0
     hooks:
       - id: said-check

@@ -3,7 +3,7 @@ name: publish
 # Publishes to PyPI when a GitHub release is published.
 # Uses PyPI trusted publishing: no API token is stored anywhere.
 # One-time setup on pypi.org: add a "pending publisher" for project said-check,
-# owner ryanab00, repository said-check, workflow publish.yml, environment pypi.
+# owner All-Said-and-Done, repository said-check, workflow publish.yml, environment pypi.
 
 on:
   release:

@@ -25,8 +25,8 @@ dependencies = []
 
 [project.urls]
 Homepage = "https://allsaidanddone.org/check/"
-Source = "https://github.com/ryanab00/said-check"
-Issues = "https://github.com/ryanab00/said-check/issues"
+Source = "https://github.com/All-Said-and-Done/said-check"
+Issues = "https://github.com/All-Said-and-Done/said-check/issues"
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]

@@ -29,6 +29,15 @@ npx said-check meeting.srt
 npx said-check --format json captions/*.vtt
 ```
 
+Works with any package manager that uses the npm registry:
+
+| | Add to a project | Run without installing |
+|---|---|---|
+| npm | `npm install said-check` | `npx said-check meeting.srt` |
+| pnpm | `pnpm add said-check` | `pnpm dlx said-check meeting.srt` |
+| Yarn | `yarn add said-check` | `yarn dlx said-check meeting.srt` |
+| Bun | `bun add said-check` | `bunx said-check meeting.srt` |
+
 ```js
 import { check, parseText } from "said-check";
 

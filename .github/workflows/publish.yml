@@ -5,9 +5,10 @@ name: publish
 # One-time setup:
 #   pypi.org  - trusted publisher: project said-check, owner All-Said-and-Done,
 #               repository said-check, workflow publish.yml, environment pypi.
-#   npmjs.com - after the first manual `npm publish`, package settings -> Trusted publisher ->
-#               GitHub Actions: organization All-Said-and-Done, repository said-check,
-#               workflow publish.yml, environment npm.
+#   npmjs.com - package settings -> Trusted publisher -> GitHub Actions: organization
+#               All-Said-and-Done, repository said-check, workflow publish.yml, environment npm.
+#               New npm versions are staged: they go live only after the owner approves them
+#               on npmjs.com with their passkey.
 
 on:
   release:
@@ -54,11 +55,11 @@ jobs:
           node-version: "22"
           registry-url: "https://registry.npmjs.org"
       - run: npm install -g npm@latest  # trusted publishing needs npm 11.5.1 or newer
-      - name: Publish unless this version is already on npm
+      - name: Stage on npm unless this version is already there
         run: |
           VERSION=$(node -p "require('./package.json').version")
           if npm view "said-check@$VERSION" version >/dev/null 2>&1; then
             echo "said-check@$VERSION is already on npm; nothing to do."
           else
-            npm publish --access public
+            npm stage publish --access public
           fi

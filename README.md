@@ -20,6 +20,24 @@ said-check --json captions/*.vtt
 
 Exit code is `1` if any errors are found, so it works in CI. `--format github` prints GitHub Actions annotations.
 
+## Node.js / npm
+
+Same checks and the same output, no dependencies:
+
+```
+npx said-check meeting.srt
+npx said-check --format json captions/*.vtt
+```
+
+```js
+import { check, parseText } from "said-check";
+
+const issues = check(parseText(srtOrVttText), { max_chars_per_line: 32 });
+for (const i of issues) console.log(i.cue, i.rule, i.message);
+```
+
+Works in Node 18+ and in the browser (it's what powers [the web checker](https://allsaidanddone.org/check/)). TypeScript types included. `tests/test_npm_cli.py` and `scripts/parity.py` check that the npm and Python versions report exactly the same thing.
+
 ## GitHub Action
 
 Check every caption file in a repository on each push or pull request. Problems show up as annotations on the files.
@@ -33,7 +51,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: All-Said-and-Done/said-check@v0.2.0
+      - uses: All-Said-and-Done/said-check@v0.3.0
         with:
           files: "**/*.srt **/*.vtt"   # default
           # max-cps: "20"
@@ -47,7 +65,7 @@ jobs:
 # .pre-commit-config.yaml
 repos:
   - repo: https://github.com/All-Said-and-Done/said-check
-    rev: v0.2.0
+    rev: v0.3.0
     hooks:
       - id: said-check
 ```

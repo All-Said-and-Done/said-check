@@ -36,6 +36,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--max-line", type=int, default=Profile.max_chars_per_line)
     p.add_argument("--version", action="version", version=__version__)
     args = p.parse_args(argv)
+    # Captions can hold any language or emoji; Windows' default console encoding (cp1252) can't,
+    # and printing them crashed. Always write UTF-8, like the npm version.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
 
     profile = Profile(max_chars_per_second=args.max_cps, max_chars_per_line=args.max_line)
     report = {}

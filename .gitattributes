@@ -1,0 +1,6 @@
+# The npm CLI starts with a #! line; Windows line endings break it on Mac and Linux.
+*.mjs text eol=lf
+*.js text eol=lf
+*.ts text eol=lf
+package.json text eol=lf
+*.yml text eol=lf

@@ -1,0 +1,33 @@
+{
+  "name": "said-check",
+  "version": "0.3.0",
+  "description": "Caption quality checker for SRT and WebVTT files: line length, reading speed, timing, overlaps",
+  "keywords": ["captions", "subtitles", "srt", "webvtt", "vtt", "accessibility", "lint", "whisper"],
+  "homepage": "https://allsaidanddone.org/check/",
+  "bugs": "https://github.com/All-Said-and-Done/said-check/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/All-Said-and-Done/said-check.git"
+  },
+  "license": "Apache-2.0",
+  "author": "All Said and Done LLC",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./web/said-check.d.ts",
+      "default": "./web/said-check.js"
+    }
+  },
+  "types": "./web/said-check.d.ts",
+  "bin": {
+    "said-check": "bin/said-check.mjs"
+  },
+  "files": [
+    "web/said-check.js",
+    "web/said-check.d.ts",
+    "bin/said-check.mjs"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

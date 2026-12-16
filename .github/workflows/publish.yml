@@ -1,9 +1,13 @@
 name: publish
 
-# Publishes to PyPI when a GitHub release is published.
-# Uses PyPI trusted publishing: no API token is stored anywhere.
-# One-time setup on pypi.org: add a "pending publisher" for project said-check,
-# owner All-Said-and-Done, repository said-check, workflow publish.yml, environment pypi.
+# Publishes to PyPI and npm when a GitHub release is published.
+# Both use trusted publishing: no API token is stored anywhere.
+# One-time setup:
+#   pypi.org  - trusted publisher: project said-check, owner All-Said-and-Done,
+#               repository said-check, workflow publish.yml, environment pypi.
+#   npmjs.com - after the first manual `npm publish`, package settings -> Trusted publisher ->
+#               GitHub Actions: organization All-Said-and-Done, repository said-check,
+#               workflow publish.yml, environment npm.
 
 on:
   release:
@@ -36,3 +40,25 @@ jobs:
           name: dist
           path: dist/
       - uses: pypa/gh-action-pypi-publish@release/v1
+
+  npm:
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+      - run: npm install -g npm@latest  # trusted publishing needs npm 11.5.1 or newer
+      - name: Publish unless this version is already on npm
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "said-check@$VERSION" version >/dev/null 2>&1; then
+            echo "said-check@$VERSION is already on npm; nothing to do."
+          else
+            npm publish --access public
+          fi

@@ -21,6 +21,11 @@ jobs:
       - run: python -m pip install -e ".[dev]"
       - run: python -m pytest -q
       - run: python scripts/parity.py 3000
+      - name: npm package builds and runs
+        run: |
+          npm pack --dry-run
+          node bin/said-check.mjs tests/samples/clean.vtt
+          ! node bin/said-check.mjs tests/samples/problems.srt
 
   action:
     # Runs the GitHub Action from this repo on sample files: one clean, one with problems.

@@ -1,0 +1,6 @@
+- id: said-check
+  name: said-check (caption files)
+  description: Check SRT and WebVTT caption files for readability and timing problems.
+  entry: said-check
+  language: python
+  files: \.(srt|vtt)$

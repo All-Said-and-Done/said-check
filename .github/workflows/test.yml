@@ -1,0 +1,42 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python -m pip install -e ".[dev]"
+      - run: python -m pytest -q
+      - run: python scripts/parity.py 3000
+
+  action:
+    # Runs the GitHub Action from this repo on sample files: one clean, one with problems.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clean file passes
+        uses: ./
+        with:
+          files: tests/samples/clean.vtt
+      - name: File with problems fails
+        id: bad
+        uses: ./
+        continue-on-error: true
+        with:
+          files: tests/samples/problems.srt
+      - name: Expect the second check to have failed
+        if: steps.bad.outcome != 'failure'
+        run: exit 1

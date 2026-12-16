@@ -8,13 +8,58 @@ A free, open-source checker for caption files (SRT and WebVTT). Point it at a fi
 - Overlapping, out-of-order, or nearly-touching cues
 - Words the speech-to-text model was unsure about (when word confidence is available)
 
+Try it in the browser, no install: **https://allsaidanddone.org/check/** (your file is never uploaded).
+
+## Command line
+
 ```
-pip install -e .
+pip install said-check
 said-check meeting.srt
 said-check --json captions/*.vtt
 ```
 
-Exit code is `1` if any errors are found, so it works in CI.
+Exit code is `1` if any errors are found, so it works in CI. `--format github` prints GitHub Actions annotations.
+
+## GitHub Action
+
+Check every caption file in a repository on each push or pull request. Problems show up as annotations on the files.
+
+```yaml
+# .github/workflows/captions.yml
+name: captions
+on: [push, pull_request]
+jobs:
+  said-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ryanab00/said-check@v0.2.0
+        with:
+          files: "**/*.srt **/*.vtt"   # default
+          # max-cps: "20"
+          # max-line: "42"
+          # fail-on-error: "true"
+```
+
+## pre-commit
+
+```yaml
+# .pre-commit-config.yaml
+repos:
+  - repo: https://github.com/ryanab00/said-check
+    rev: v0.2.0
+    hooks:
+      - id: said-check
+```
+
+## Python
+
+```python
+from said_check import check, load
+
+for issue in check(load("meeting.srt")):
+    print(issue.cue, issue.rule, issue.message)
+```
 
 ## Thresholds
 
@@ -25,7 +70,9 @@ Defaults are common industry ranges (42 characters per line, 2 lines, 20 charact
 - [ ] WCAG / captioning-guideline checks (speaker identification, sound tags like `[music]`)
 - [ ] JSON input with word-level confidence scores
 - [ ] Auto-fix for safe issues (gap snapping, line re-breaking)
+- [x] GitHub Action, pre-commit hook, browser version (`web/said-check.js`, kept identical to the Python by `scripts/parity.py`)
 - [ ] Plugins for Subtitle Edit and OBS
+- [ ] MCP server so AI agents can check captions
 
 ## License
 

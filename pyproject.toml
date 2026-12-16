@@ -4,12 +4,29 @@ build-backend = "hatchling.build"
 
 [project]
 name = "said-check"
-version = "0.1.0"
+version = "0.2.0"
 description = "Open-source caption quality checker for SRT and WebVTT files"
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.10"
+authors = [{ name = "All Said and Done LLC" }]
+keywords = ["captions", "subtitles", "srt", "webvtt", "vtt", "accessibility", "whisper", "lint"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: End Users/Desktop",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Video",
+  "Topic :: Software Development :: Quality Assurance",
+]
 dependencies = []
+
+[project.urls]
+Homepage = "https://allsaidanddone.org/check/"
+Source = "https://github.com/ryanab00/said-check"
+Issues = "https://github.com/ryanab00/said-check/issues"
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
@@ -19,3 +36,6 @@ said-check = "said_check.cli:main"
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/.github"]

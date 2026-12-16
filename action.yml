@@ -1,0 +1,58 @@
+name: said-check captions
+description: Check SRT and WebVTT caption files for lines that are too long, captions too fast to read, overlaps and timing problems.
+author: All Said and Done LLC
+branding:
+  icon: message-square
+  color: blue
+
+inputs:
+  files:
+    description: Caption files to check, as glob patterns separated by spaces or new lines (** matches folders).
+    required: false
+    default: "**/*.srt **/*.vtt"
+  max-cps:
+    description: Most characters per second before a caption counts as too fast to read.
+    required: false
+    default: "20"
+  max-line:
+    description: Most characters on one line.
+    required: false
+    default: "42"
+  fail-on-error:
+    description: Fail the step when any caption has an error ("true" or "false").
+    required: false
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install said-check
+      shell: bash
+      run: python -m pip install --quiet "$GITHUB_ACTION_PATH"
+    - name: Check captions
+      shell: bash
+      env:
+        PATTERNS: ${{ inputs.files }}
+        MAX_CPS: ${{ inputs.max-cps }}
+        MAX_LINE: ${{ inputs.max-line }}
+        FAIL_ON_ERROR: ${{ inputs.fail-on-error }}
+      run: |
+        shopt -s globstar nullglob
+        files=()
+        for pattern in $PATTERNS; do
+          for f in $pattern; do [ -f "$f" ] && files+=("$f"); done
+        done
+        if [ ${#files[@]} -eq 0 ]; then
+          echo "No caption files matched: $PATTERNS"
+          exit 0
+        fi
+        status=0
+        said-check --format github --max-cps "$MAX_CPS" --max-line "$MAX_LINE" "${files[@]}" || status=$?
+        if [ "$status" -ne 0 ] && [ "$FAIL_ON_ERROR" != "true" ]; then
+          echo "Caption errors found (fail-on-error is off)."
+          exit 0
+        fi
+        exit $status
